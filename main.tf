@@ -26,6 +26,15 @@ resource "aws_directory_service_directory" "directory_service_directories" {
     }
   }
 
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
+
   dynamic "vpc_settings" {
     for_each = each.value.vpc_settings != null ? [each.value.vpc_settings] : []
     content {

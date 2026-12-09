@@ -22,6 +22,10 @@ Optional:
         - customer_username (required)
         - subnet_ids (required)
         - vpc_id (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
     - vpc_settings (block):
         - subnet_ids (required)
         - vpc_id (required)
@@ -47,6 +51,11 @@ EOT
       customer_username = string
       subnet_ids        = set(string)
       vpc_id            = string
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
     }))
     vpc_settings = optional(object({
       subnet_ids = set(string)
